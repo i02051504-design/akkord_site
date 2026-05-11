@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section style="text-align: center; margin-top: 50px;">
+    <h2 style="letter-spacing: 5px; text-transform: uppercase;">ДИСЛОКАЦИЯ</h2>
+
+    <!-- Список серверов столбиком -->
+    <div style="background: #111; border: 1px solid #333; padding: 30px; display: inline-block; margin-top: 20px; text-align: left;">
+        <p style="margin: 10px 0; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; color: #fff; border-bottom: 1px solid #222; padding-bottom: 5px;">
+            <span style="color: #555;">[01]</span> PODVAL ARMA REFORGER
+        </p>
+        <p style="margin: 10px 0; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; color: #fff; border-bottom: 1px solid #222; padding-bottom: 5px;">
+            <span style="color: #555;">[02]</span> ECHO SERIOS GAMES IN ARMA
+        </p>
+        <p style="margin: 10px 0; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; color: #fff;">
+            <span style="color: #555;">[03]</span> CONFLICT IN EUROPE
+        </p>
+    </div>
+
+    <p style="margin-top: 50px; color: #888;">Для получения доступа к закрытым операциям...</p>
+
+    <!-- Ссылка на Дискорд в виде кнопки -->
+    <a href="https://discord.gg/XktwfU8DA" target="_blank" 
+       style="display: inline-block; padding: 15px 35px; border: 1px solid #fff; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 3px; font-weight: bold; transition: 0.3s; margin-top: 10px;"
+       onmouseover="this.style.background='#fff'; this.style.color='#000'"
+       onmouseout="this.style.background='transparent'; this.style.color='#fff'">
+        Вступить в Discord
+    </a>
+</section>
+{% endblock %}

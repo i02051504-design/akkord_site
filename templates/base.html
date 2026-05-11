@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>104-й ОСН "Akkord Group"</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header style="text-align: center; padding: 20px; background-color: #1a1a1a; border-bottom: 1px solid #333;">
+        <!-- Логотип -->
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="AKKORD" style="height: 60px; filter: grayscale(1); margin-bottom: 10px;">
+        
+        <!-- Заголовок -->
+        <h1 style="margin: 10px 0; letter-spacing: 3px;">104-й ОСН "Akkord Group"</h1>
+        
+        <!-- Меню -->
+        <nav>
+            <a href="/" style="color: #888; text-decoration: none; margin: 0 15px; text-transform: uppercase; font-size: 14px;">КТО МЫ?</a>
+            <a href="/tasks" style="color: #888; text-decoration: none; margin: 0 15px; text-transform: uppercase; font-size: 14px;">ЗАДАЧИ</a>
+            <a href="/location" style="color: #888; text-decoration: none; margin: 0 15px; text-transform: uppercase; font-size: 14px;">БАЗА</a>
+            <a href="/media" style="color: #888; text-decoration: none; margin: 0 15px; text-transform: uppercase; font-size: 14px;">МЕДИА</a>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 900px; margin: 0 auto; padding: 20px;">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer style="text-align: center; padding: 50px 0; color: #444; font-size: 12px; border-top: 1px solid #1a1a1a; margin-top: 50px; text-transform: uppercase; letter-spacing: 2px;">
+        &copy; {{ year }} AKKORD GROUP | ARMA REFORGER UNIT
+    </footer>
+</body>
+</html>

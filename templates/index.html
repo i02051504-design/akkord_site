@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section style="text-align: center; margin-top: 50px;">
+    <h2>КТО МЫ?</h2>
+    <p>104-й Отдельный Отряд Специального Назначения «Akkord Group» — это сообщество игроков в Arma Reforger, объединенных стремлением к тактическому геймплею и дисциплине.</p>
+    <p>Мы специализируемся на разведывательно-диверсионных операциях и поддержке основных сил.</p>
+    <hr style="border: 0; border-top: 1px solid #333; margin: 40px 0;">
+    <img src="{{ url_for('static', filename='img/main_bg.jpg') }}" alt="Akkord Group" style="width: 100%; border: 1px solid #333;">
+</section>
+{% endblock %}

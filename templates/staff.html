@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}ШТАБ |{% endblock %}В
+
+{% block content %}
+<style>
+    /* Оставляем только стили для карточек досье */
+    .staff-section {
+        margin-top: 50px;
+        padding-bottom: 50px;
+    }
+    .dossier-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+        margin-top: 50px;
+    }
+    .dossier-card {
+        flex: 0 1 450px;
+        background: #0a0a0a;
+        border: 1px solid #222;
+        position: relative;
+        overflow: hidden;
+    }
+    .dossier-header {
+        background: #111;
+        padding: 10px 20px;
+        border-bottom: 1px solid #222;
+        display: flex;
+        justify-content: space-between;
+    }
+    .dossier-label { font-family: 'Courier New', monospace; font-size: 10px; color: #444; letter-spacing: 2px; }
+    .dossier-id { font-family: 'Courier New', monospace; font-size: 10px; color: #ff4444; }
+    .dossier-body { padding: 30px; }
+    .dossier-name { font-size: 1.8em; color: #fff; text-transform: uppercase; letter-spacing: 3px; margin: 0 0 5px 0; }
+    .dossier-rank { font-family: 'Courier New', monospace; color: #888; font-size: 0.85em; text-transform: uppercase; display: block; margin-bottom: 20px; }
+    .dossier-tasks { border-top: 1px solid #1a1a1a; padding-top: 15px; margin-top: 15px; }
+    .task-item { font-size: 0.9em; color: #666; margin-bottom: 10px; display: flex; gap: 10px; }
+    .task-icon { color: #fff; font-family: monospace; }
+    .dossier-footer { padding: 10px 20px; background: #0d0d0d; font-size: 9px; color: #333; text-transform: uppercase; letter-spacing: 2px; border-top: 1px solid #1a1a1a; }
+</style>
+
+<div class="staff-section">
+    <h2 style="text-align: center; letter-spacing: 12px; color: #fff; text-transform: uppercase;">
+        Personnel Command / Штаб
+    </h2>
+
+    <div class="dossier-grid">
+        <!-- Карточка оДал! -->
+        <div class="dossier-card">
+            <div class="dossier-header">
+                <span class="dossier-label">ADMIN_CORE_SYSTEMS</span>
+                <span class="dossier-id">STABLE</span>
+            </div>
+            <div class="dossier-body">
+                <h3 class="dossier-name">оДал!</h3>
+                <span class="dossier-rank">Техническое обеспечение / Разработка</span>
+                <div class="dossier-tasks">
+                    <div class="task-item"><span class="task-icon">></span><span>Разработка и поддержка веб-ресурса 104-го ОСН (Python/Flask).</span></div>
+                    <div class="task-item"><span class="task-icon">></span><span>Администрирование серверных мощностей и интеграция Discord-сервисов.</span></div>
+                    <div class="task-item"><span class="task-icon">></span><span>Технический надзор за работой игровых модов и конфигураций.</span></div>
+                </div>
+            </div>
+            <div class="dossier-footer">ROOT_ACCESS // TECH_DEPT</div>
+        </div>
+
+        <!-- Карточка conServa! -->
+        <div class="dossier-card">
+            <div class="dossier-header">
+                <span class="dossier-label">MEDIA_CONTENT_DEPT</span>
+                <span class="dossier-id">ONLINE</span>
+            </div>
+            <div class="dossier-body">
+                <h3 class="dossier-name">conServa!</h3>
+                <span class="dossier-rank">Контент-мейкер / Медиа-директор</span>
+                <div class="dossier-tasks">
+                    <div class="task-item"><span class="task-icon">></span><span>Создание визуального контента: монтаж видео, трейлеров и оперативная съемка.</span></div>
+                    <div class="task-item"><span class="task-icon">></span><span>Управление имиджем отряда на внешних площадках (PR / YouTube / VK).</span></div>
+                    <div class="task-item"><span class="task-icon">></span><span>Художественное оформление медиа-архивов и летопись боевых выходов.</span></div>
+                </div>
+            </div>
+            <div class="dossier-footer">REPRODUCTION_ACCESS // MEDIA_DEPT</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

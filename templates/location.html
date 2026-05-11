@@ -1,30 +1,178 @@
 {% extends "base.html" %}
+{% block title %}ШТАБ |{% endblock %}
 
 {% block content %}
-<section style="text-align: center; margin-top: 50px;">
-    <h2 style="letter-spacing: 5px; text-transform: uppercase;">ДИСЛОКАЦИЯ</h2>
+<style>
+    .location-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding-top: 40px;
+    }
 
-    <!-- Список серверов столбиком -->
-    <div style="background: #111; border: 1px solid #333; padding: 30px; display: inline-block; margin-top: 20px; text-align: left;">
-        <p style="margin: 10px 0; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; color: #fff; border-bottom: 1px solid #222; padding-bottom: 5px;">
-            <span style="color: #555;">[01]</span> PODVAL ARMA REFORGER
-        </p>
-        <p style="margin: 10px 0; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; color: #fff; border-bottom: 1px solid #222; padding-bottom: 5px;">
-            <span style="color: #555;">[02]</span> ECHO SERIOS GAMES IN ARMA
-        </p>
-        <p style="margin: 10px 0; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; color: #fff;">
-            <span style="color: #555;">[03]</span> CONFLICT IN EUROPE
-        </p>
+    .hq-button-container {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .hq-btn {
+        display: inline-block;
+        padding: 20px 40px;
+        border: 1px solid #fff;
+        color: #fff;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.4s;
+        background: transparent;
+    }
+
+    .hq-btn:hover {
+        background: #fff;
+        color: #000;
+        box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    /* Тот самый мелкий текст-призыв */
+    .invite-text {
+        margin-top: 25px;
+        font-size: 11px;
+        color: #555;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        line-height: 1.8;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .section-title {
+        text-align: center;
+        letter-spacing: 10px;
+        color: #333;
+        text-transform: uppercase;
+        font-size: 1em;
+        margin-top: 60px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #1a1a1a;
+        padding-bottom: 15px;
+    }
+
+    .project-row {
+        background: #0a0a0a;
+        border: 1px solid #222;
+        padding: 25px 30px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    .project-row:hover {
+        border-color: #444;
+        background: #0f0f0f;
+    }
+
+    .project-info {
+        flex: 1;
+        padding-right: 20px;
+    }
+
+    .p-name {
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: bold;
+        font-size: 1em;
+        margin-right: 15px;
+    }
+
+    .p-tag {
+        font-family: 'Courier New', monospace;
+        font-size: 9px;
+        color: #ff4444;
+        border: 1px solid #ff4444;
+        padding: 1px 5px;
+        vertical-align: middle;
+    }
+
+    .p-desc {
+        color: #666;
+        font-size: 0.85em;
+        margin: 8px 0 0 0;
+    }
+
+    .p-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 10px;
+        letter-spacing: 2px;
+        border: 1px solid #333;
+        padding: 8px 18px;
+        text-transform: uppercase;
+        transition: 0.3s;
+    }
+
+    .p-link:hover {
+        background: #fff;
+        color: #000;
+    }
+
+    @media (max-width: 600px) {
+        .project-row { flex-direction: column; text-align: center; }
+        .project-info { padding-right: 0; margin-bottom: 15px; }
+    }
+</style>
+
+<div class="location-container">
+    
+    <div class="hq-button-container">
+        <div style="font-size: 9px; color: #333; letter-spacing: 3px; margin-bottom: 15px;">ESTABLISHED 2026</div>
+        
+        <a href="https://discord.gg/XktwfU8DA" target="_blank" class="hq-btn">
+            Штаб Akkord Group
+        </a>
+
+        <!-- МЕЛКИЙ ТЕКСТ ТУТ -->
+        <div class="invite-text">
+            От суровых тактических маневров и серьезных операций до динамичных фановых ивентов. <br>
+            <span style="color: #888;">Мы ценим дисциплину!</span>
+        </div>
     </div>
 
-    <p style="margin-top: 50px; color: #888;">Для получения доступа к закрытым операциям...</p>
+    <h2 class="section-title">Оперативные площадки</h2>
 
-    <!-- Ссылка на Дискорд в виде кнопки -->
-    <a href="https://discord.gg/XktwfU8DA" target="_blank" 
-       style="display: inline-block; padding: 15px 35px; border: 1px solid #fff; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 3px; font-weight: bold; transition: 0.3s; margin-top: 10px;"
-       onmouseover="this.style.background='#fff'; this.style.color='#000'"
-       onmouseout="this.style.background='transparent'; this.style.color='#fff'">
-        Вступить в Discord
-    </a>
-</section>
+    <!-- PODVAL -->
+    <div class="project-row">
+        <div class="project-info">
+            <span class="p-name">PODVAL REFORGER</span>
+            <span class="p-tag">TvT</span>
+            <p class="p-desc">Масштабные TvT миссии. Приоритет на координацию и дисциплину.</p>
+        </div>
+        <a href="https://discord.gg/podval" target="_blank" class="p-link">Discord</a>
+    </div>
+
+    <!-- ECHO -->
+    <div class="project-row">
+        <div class="project-info">
+            <span class="p-name">ECHO SERIOUS GAMES</span>
+            <span class="p-tag">TvT</span>
+            <p class="p-desc">Тактическое взаимодействие малых групп. Максимальный реализм.</p>
+        </div>
+        <a href="https://discord.gg/eotw" target="_blank" class="p-link">Discord</a>
+    </div>
+
+    <!-- CIE -->
+    <div class="project-row">
+        <div class="project-info">
+            <span class="p-name">CONFLICT IN EUROPE</span>
+            <span class="p-tag">RU vs UKR</span>
+            <p class="p-desc">Сценарное противостояние в современных реалиях европейского ТВД.</p>
+        </div>
+        <a href="https://discord.gg/3dZbkJBuQ" target="_blank" class="p-link">Discord</a>
+    </div>
+
+</div>
 {% endblock %}

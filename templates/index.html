@@ -1,11 +1,188 @@
 {% extends "base.html" %}
+{% block title %}ШТАБ |{% endblock %}
 
 {% block content %}
-<section style="text-align: center; margin-top: 50px;">
-    <h2>КТО МЫ?</h2>
-    <p>104-й Отдельный Отряд Специального Назначения «Akkord Group» — это сообщество игроков в Arma Reforger, объединенных стремлением к тактическому геймплею и дисциплине.</p>
-    <p>Мы специализируемся на разведывательно-диверсионных операциях и поддержке основных сил.</p>
-    <hr style="border: 0; border-top: 1px solid #333; margin: 40px 0;">
-    <img src="{{ url_for('static', filename='img/main_bg.jpg') }}" alt="Akkord Group" style="width: 100%; border: 1px solid #333;">
-</section>
+<style>
+    /* 1. СТИЛЬ ОБЛОЖКИ (HERO SECTION) */
+    .hero-section {
+        position: relative;
+        width: 100%;
+        height: 70vh;
+        min-height: 450px;
+        overflow: hidden;
+        border: 1px solid #222;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 40px;
+        background-color: #000;
+    }
+
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{{ url_for('static', filename='img/main_bg.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        filter: grayscale(0.6) brightness(0.3); /* Суровый стиль */
+        transition: 1.5s ease-in-out;
+        z-index: 1;
+    }
+
+    .hero-section:hover .hero-bg {
+        filter: grayscale(0.3) brightness(0.4);
+        transform: scale(1.03);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .hero-prefix {
+        font-family: 'Courier New', monospace;
+        color: #ff4444;
+        letter-spacing: 4px;
+        font-size: 11px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5em, 6vw, 5em);
+        letter-spacing: 15px;
+        text-transform: uppercase;
+        color: #fff;
+        margin: 0;
+        font-weight: 300;
+    }
+
+    .hero-subtitle {
+        margin-top: 15px;
+        font-size: 12px;
+        letter-spacing: 6px;
+        color: #666;
+        text-transform: uppercase;
+    }
+
+    .hero-meta {
+        position: absolute;
+        bottom: 20px;
+        left: 25px;
+        z-index: 2;
+        text-align: left;
+        font-family: 'Courier New', monospace;
+        font-size: 9px;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+    /* 2. СТИЛЬ ПУЛЬ (SVG DIVIDER) */
+    .bullet-divider {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        margin: 60px 0;
+        opacity: 0.3; /* Тонкий минимализм */
+    }
+
+    .bullet-svg {
+        filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+    }
+
+    /* 3. СТИЛЬ ТЕКСТА */
+    .mission-container {
+        max-width: 750px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 0 20px 100px 20px;
+    }
+
+    .mission-title {
+        font-size: 1.2em;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #fff;
+        margin-bottom: 30px;
+    }
+
+    .mission-text {
+        line-height: 1.9;
+        color: #888;
+        font-size: 1.05em;
+        text-align: justify;
+        text-align-last: center;
+    }
+
+    .mission-text b {
+        color: #eee;
+        font-weight: 500;
+    }
+
+    .quote {
+        margin-top: 50px;
+        font-size: 0.85em;
+        color: #444;
+        font-style: italic;
+        letter-spacing: 1px;
+    }
+</style>
+
+<!-- ОБЛОЖКА -->
+<div class="hero-section">
+    <div class="hero-bg"></div>
+    
+    <div class="hero-content">
+        <span class="hero-prefix">Unit Identification // 104-OSN</span>
+        <h2 class="hero-title">AKKORD</h2>
+        <div class="hero-subtitle">Tactics • Discipline • Result</div>
+    </div>
+
+    <div class="hero-meta">
+        SECTOR: EVERON / ARLAND<br>
+        STATUS: OPERATIONAL<br>
+        NETWORK: ENCRYPTED
+    </div>
+</div>
+
+<!-- ПУЛИ (SVG РИСУНОК) -->
+<div class="bullet-divider">
+    <!-- Стоящая пуля (7.62 стиль) -->
+    <svg class="bullet-svg" width="30" height="80" viewBox="0 0 40 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="40" width="20" height="50" stroke="white" stroke-width="1.5"/>
+        <line x1="10" y1="82" x2="30" y2="82" stroke="white" stroke-width="1"/>
+        <path d="M10 40C10 20 20 5 20 5C20 5 30 20 30 40H10Z" stroke="white" stroke-width="1.5"/>
+    </svg>
+
+    <!-- Лежащая пуля -->
+    <svg class="bullet-svg" width="80" height="30" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="50" height="20" stroke="white" stroke-width="1.5"/>
+        <line x1="18" y1="10" x2="18" y2="30" stroke="white" stroke-width="1"/>
+        <path d="M60 10C80 10 95 20 95 20C95 20 80 30 60 30V10Z" stroke="white" stroke-width="1.5"/>
+    </svg>
+</div>
+
+<!-- ТЕКСТОВАЯ ЧАСТЬ -->
+<div class="mission-container">
+    <h3 class="mission-title">Кто мы?</h3>
+    <div class="mission-text">
+        <p>
+            <b>104-й Отдельный Отряд Специального Назначения «Akkord Group»</b> — это дисциплинированное тактическое сообщество, сформированное для выполнения операций особой сложности в реалиях <b>Arma Reforger</b>. Мы объединяем игроков, для которых симуляция боевых действий — это не просто стрельба, а искусство координации, навигации и холодного расчета.
+        </p>
+        <p>
+            Наш фундамент — это субординация и эффективное взаимодействие малых групп. В <b>Akkord Group</b> каждый боец знает свой сектор, свою задачу и своего напарника. Мы специализируемся на разведывательно-диверсионной деятельности, штурмовых операциях и бронетанковой поддержке, обеспечивая полный контроль над театром боевых действий.
+        </p>
+        <div class="quote">
+            «Тишина — наше преимущество. Дисциплина — наше оружие. Результат — наша единственная мера успеха.»
+        </div>
+    </div>
+</div>
 {% endblock %}

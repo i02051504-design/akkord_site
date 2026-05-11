@@ -1,74 +1,103 @@
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #333;
+}
 /* Общие настройки */
+/* Общие настройки для всего сайта */
 body {
-    background-color: #0a0a0a;
-    color: #ffffff;
-    /* Вот этот шрифт — самый чистый и простой */
-    font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif; 
+    background-color: #0a0a0a; /* Черный фон */
+    color: #ffffff; /* Белый текст */
+    font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
     margin: 0;
     padding: 0;
+    line-height: 1.6;
 }
 
 /* Шапка сайта */
 header {
     background-color: #1a1a1a;
-    border-bottom: 1px solid #333;
-    padding: 20px;
+    padding: 30px 20px;
     text-align: center;
+    border-bottom: 1px solid #333;
 }
 
-header h1 {
-    margin: 0;
-    letter-spacing: 5px;
-    color: #fff;
-}
-
-/* Меню */
+/* Навигация (Меню) */
 nav {
-    margin-top: 15px;
+    margin-top: 25px;
 }
 
 nav a {
-    color: #888;
+    color: #888; /* Серые ссылки по умолчанию */
     text-decoration: none;
     margin: 0 15px;
-    font-size: 0.9em;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 2px;
     transition: 0.3s;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 5px;
 }
 
+/* Эффект при наведении на любую ссылку в меню */
 nav a:hover {
     color: #fff;
     border-bottom: 1px solid #fff;
 }
 
-/* Основной контейнер */
+/* Убираем лишнее выделение со Штаба, если оно было */
+.nav-staff {
+    color: #888 !important; /* Делаем таким же серым */
+    font-weight: normal !important; /* Убираем жирность */
+}
+
+.nav-staff:hover {
+    color: #fff !important;
+}
+
+/* Основной контейнер для контента */
 .container {
-    max-width: 800px;
-    margin: 50px auto;
-    padding: 20px;
-    border-left: 1px solid #333; /* Линия сбоку для стиля */
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
 }
 
-h2 {
-    border-bottom: 1px solid #333;
-    padding-bottom: 10px;
-    text-transform: uppercase;
-}
-
-/* Футер */
+/* Подвал сайта */
 footer {
     text-align: center;
-    font-size: 0.7em;
+    padding: 60px 0;
     color: #444;
-    margin-top: 50px;
-    padding-bottom: 20px;
-}
-footer {
-    text-align: center;
-    padding: 50px 0;
-    color: #444; /* Серый цвет */
-    font-size: 12px;
+    font-size: 11px;
     border-top: 1px solid #1a1a1a;
-    margin-top: 50px;
+    margin-top: 80px;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+}
+
+/* Стили для заголовков */
+h1, h2, h3 {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-weight: 300;
+}
+nav a.active {
+    color: #fff;
+    border-bottom: 1px solid #fff;
+}
+.container {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }

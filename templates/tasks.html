@@ -1,11 +1,202 @@
 {% extends "base.html" %}
+{% block title %}ШТАБ |{% endblock %}
 
 {% block content %}
-    <h2 style="text-align: center;">НАШИ ЗАДАЧИ</h2>
-    <ul style="list-style-type: none; padding: 0; max-width: 600px; margin: 40px auto; border-left: 1px solid #333; padding-left: 20px;">
-        <li>— Проведение глубокой разведки в тылу противника.</li>
-        <li>— Захват и удержание ключевых точек (Everon / Arland).</li>
-        <li>— Отработка тактических маневров в составе малых групп.</li>
-        <li>— Обучение новобранцев основам баллистики и навигации.</li>
-    </ul>
+<style>
+    .unit-card {
+        background: #0a0a0a;
+        border: 1px solid #222;
+        margin-bottom: 100px; /* Больше отступа между блоками для чистоты */
+        overflow: hidden;
+        display: flex;
+        flex-direction: row;
+        min-height: 500px;
+    }
+    
+    /* Чередование сторон */
+    .unit-card.reverse {
+        flex-direction: row-reverse;
+    }
+
+    /* Блок с картинкой — 70% */
+    .unit-image-container {
+        flex: 0 0 70%; 
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .unit-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.3) brightness(0.8);
+        transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        display: block;
+    }
+
+    .unit-card:hover .unit-image {
+        filter: grayscale(0) brightness(1);
+        transform: scale(1.03);
+    }
+
+    /* Блок с текстом — 30% */
+    .unit-text {
+        flex: 0 0 30%;
+        padding: 40px 30px;
+        background: #111;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-left: 1px solid #222;
+        box-sizing: border-box;
+    }
+
+    .reverse .unit-text {
+        border-left: none;
+        border-right: 1px solid #222;
+    }
+
+    .unit-label {
+        font-family: 'Courier New', monospace;
+        color: #ff4444;
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .unit-name {
+        color: #fff;
+        font-size: 1.5em;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin: 0 0 20px 0;
+        border-bottom: 1px solid #333;
+        padding-bottom: 10px;
+    }
+
+    .unit-description {
+        color: #999;
+        font-size: 0.95em;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .unit-spec {
+        font-size: 12px;
+        color: #555;
+        text-transform: uppercase;
+        list-style: none;
+        padding: 0;
+    }
+
+    .unit-spec li {
+        margin-bottom: 5px;
+    }
+
+    .unit-spec li::before {
+        content: "> ";
+    }
+
+    /* Адаптация для мобильных (на телефоне делаем 100% ширину для всего) */
+    @media (max-width: 1000px) {
+        .unit-card, .unit-card.reverse {
+            flex-direction: column;
+        }
+        .unit-image-container, .unit-text {
+            flex: 0 0 100%;
+        }
+        .unit-text {
+            border: none;
+            order: 2; /* Текст под картинкой */
+        }
+        .unit-image-container {
+            height: 300px;
+            order: 1;
+        }
+    }
+</style>
+
+<section style="margin-top: 50px; padding-bottom: 100px;">
+    <h2 style="text-align: center; letter-spacing: 15px; color: #fff; text-transform: uppercase; margin-bottom: 80px; font-weight: 300;">
+        СПЕЦИФИКАЦИЯ ГРУПП
+    </h2>
+
+    <!-- ГРУППА АЛЬФА -->
+    <div class="unit-card">
+        <div class="unit-image-container">
+            <img src="{{ url_for('static', filename='img/alpha.jpg') }}" class="unit-image">
+        </div>
+        <div class="unit-text">
+            <div class="unit-label">OP_TYPE: ASSAULT</div>
+            <h3 class="unit-name">АЛЬФА</h3>
+            <p class="unit-description">
+                Основная ударная мощь отряда. Специализация на штурмовых операциях высокой интенсивности, подавлении огневых точек противника и зачистке урбанизированных территорий.
+            </p>
+            <ul class="unit-spec">
+                <li>CQB Tactics</li>
+                <li>Heavy Fire Support</li>
+                <li>Frontline Breach</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ГРУППА БЕТА -->
+    <div class="unit-card reverse">
+        <div class="unit-image-container">
+            <img src="{{ url_for('static', filename='img/beta.jpg') }}" class="unit-image">
+        </div>
+        <div class="unit-text">
+            <div class="unit-label">OP_TYPE: RECON / DRG</div>
+            <h3 class="unit-name">БЕТА</h3>
+            <p class="unit-description">
+                Диверсионно-разведывательное ядро. Скрытное проникновение, глубокая разведка и точечное уничтожение логистических узлов противника в условиях полной автономности.
+            </p>
+            <ul class="unit-spec">
+                <li>Deep Infiltration</li>
+                <li>Target Acquisition</li>
+                <li>Sabotage Ops</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ГРУППА ОМЕГА -->
+    <div class="unit-card">
+        <div class="unit-image-container">
+            <img src="{{ url_for('static', filename='img/omega.jpg') }}" class="unit-image">
+        </div>
+        <div class="unit-text">
+            <div class="unit-label">OP_TYPE: ARMORED</div>
+            <h3 class="unit-name">ОМЕГА</h3>
+            <p class="unit-description">
+                Стальной кулак «Akkord Group». Господство на открытых пространствах, поддержка пехоты броней и уничтожение тяжелобронированных целей врага.
+            </p>
+            <ul class="unit-spec">
+                <li>Tank Maneuvers</li>
+                <li>Armor Spearhead</li>
+                <li>Mobile Defense</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ГРУППА ДЕЛЬТА -->
+    <div class="unit-card reverse">
+        <div class="unit-image-container">
+            <img src="{{ url_for('static', filename='img/delta.jpg') }}" class="unit-image">
+        </div>
+        <div class="unit-text">
+            <div class="unit-label">OP_TYPE: LOGISTICS</div>
+            <h3 class="unit-name">ДЕЛЬТА</h3>
+            <p class="unit-description">
+                Инженерно-медицинский фундамент. Обеспечение логистики, возведение FOB, ремонт техники и эвакуация личного состава из зон активного конфликта.
+            </p>
+            <ul class="unit-spec">
+                <li>FOB Construction</li>
+                <li>Field Medicine</li>
+                <li>Resupply Chains</li>
+            </ul>
+        </div>
+    </div>
+
+</section>
 {% endblock %}
